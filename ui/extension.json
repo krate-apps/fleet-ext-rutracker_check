@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "extensionId": "org.fleet.rutracker_check",
+  "pages": [
+    {
+      "id": "check",
+      "title": "Tracker Check",
+      "route": "/ext/org.fleet.rutracker_check/check"
+    }
+  ],
+  "actions": [
+    {
+      "id": "check-now",
+      "label": "Check now",
+      "target": "global",
+      "primary": true
+    },
+    {
+      "id": "reset-defaults",
+      "label": "Reset default trackers",
+      "target": "global",
+      "danger": true
+    }
+  ],
+  "panels": [
+    {
+      "id": "rutracker-check-settings",
+      "title": "Tracker Check",
+      "placement": "settings"
+    }
+  ],
+  "forms": [
+    {
+      "id": "rutracker-check-settings",
+      "title": "Tracker check settings",
+      "fields": [
+        {
+          "name": "enabled",
+          "label": "Auto-check enabled",
+          "kind": "boolean",
+          "help": "Master switch for this worker."
+        },
+        {
+          "name": "autoReplace",
+          "label": "Auto-replace when hash changes",
+          "kind": "boolean"
+        },
+        {
+          "name": "intervalMin",
+          "label": "Interval (minutes, 0 = manual only)",
+          "kind": "number",
+          "required": true,
+          "placeholder": "15",
+          "advanced": true
+        },
+        {
+          "name": "trackersText",
+          "label": "Trackers",
+          "kind": "textarea",
+          "required": true,
+          "help": "Name::announceRE::topicRE::downloadURL with {topic}[::hashAPI with {topic}]",
+          "rows": 10
+        }
+      ],
+      "loadMethod": "ext.rutracker_check.getSettings",
+      "submitMethod": "ext.rutracker_check.saveSettings",
+      "description": "Adjust Tracker check settings — essentials first, extras under More options."
+    },
+    {
+      "id": "rutracker-check-run",
+      "title": "Check specific hashes",
+      "fields": [
+        {
+          "name": "hashesText",
+          "label": "Hashes",
+          "kind": "textarea",
+          "help": "One hash per line; empty = all complete torrents.",
+          "rows": 8
+        },
+        {
+          "name": "replace",
+          "label": "Replace when updated",
+          "kind": "boolean"
+        }
+      ],
+      "description": "Adjust Check specific hashes — essentials first, extras under More options."
+    }
+  ]
+}

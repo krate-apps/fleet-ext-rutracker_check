@@ -1,0 +1,23 @@
+schema: 1
+id: org.fleet.rutracker_check
+name: Tracker Check
+description: Check tracker topics for updated or deleted torrents.
+version: 1.0.0
+api: ">=1.0.0 <2.0.0"
+engines:
+  - rtorrent
+capabilities:
+  - storage.read
+  - storage.write
+  - torrents.read
+  - torrents.add
+  - torrents.actions
+  - trackers.read
+  - http.fetch
+frontend:
+  type: declarative
+  entry: ui/extension.json
+backend:
+  type: process
+  executable: bin/rutracker_check-worker
+  protocol: jsonrpc-2
