@@ -12,16 +12,54 @@
 </p>
 
 <p align="center">
+  <a href="#configuration">Configuration</a> ·
   <a href="#install">Install</a> ·
   <a href="https://github.com/krate-apps/fleet">Fleet</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket">Official bucket</a> ·
   <a href="https://github.com/krate-apps/fleet-official-bucket/blob/main/extensions.md">All extensions</a> ·
   <a href="https://github.com/krate-apps/fleet/blob/main/docs/developer/create-extension.md">Create an extension</a>
+
 </p>
 
 ---
 
 <p align="center"><code>org.fleet.rutracker_check</code> · official Fleet extension · SDK worker package</p>
+
+
+<!-- fleet-config:start -->
+## Configuration
+
+Turn this extension **on/off** with **Extensions → Activate / Deactivate**. There is no separate Enabled checkbox in settings; Apply only saves options. After a Fleet host upgrade, use **Reload workers** if RPC returns `extension worker not active`.
+
+### Parameters
+
+#### Tracker check settings
+
+Adjust Tracker check settings — essentials first, extras under More options.
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Auto-replace when hash changes (`autoReplace`) | boolean | no | — |
+| Interval (minutes, 0 = manual only) (`intervalMin`) | number | yes | Placeholder: `15` Advanced (under More options). |
+| Trackers (`trackersText`) | textarea | yes | Name::announceRE::topicRE::downloadURL with {topic}[::hashAPI with {topic}] |
+
+#### Check specific hashes
+
+Adjust Check specific hashes — essentials first, extras under More options.
+
+| Parameter | Type | Required | Notes |
+| --- | --- | --- | --- |
+| Hashes (`hashesText`) | textarea | no | One hash per line; empty = all complete torrents. |
+| Replace when updated (`replace`) | boolean | no | — |
+
+### Actions
+
+| Action | Notes |
+| --- | --- |
+| Check now | Primary; Target: `global` |
+| Reset default trackers | Destructive; Target: `global` |
+
+<!-- fleet-config:end -->
 
 ## Install
 
