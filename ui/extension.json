@@ -1,23 +1,23 @@
 {
-  "schema": 1,
+  "schema": 2,
   "extensionId": "org.fleet.rutracker_check",
   "pages": [
     {
       "id": "check",
-      "title": "Tracker Check",
+      "title": "pages.check.title",
       "route": "/ext/org.fleet.rutracker_check/check"
     }
   ],
   "actions": [
     {
       "id": "check-now",
-      "label": "Check now",
+      "label": "actions.check-now.label",
       "target": "global",
       "primary": true
     },
     {
       "id": "reset-defaults",
-      "label": "Reset default trackers",
+      "label": "actions.reset-defaults.label",
       "target": "global",
       "danger": true
     }
@@ -25,65 +25,65 @@
   "panels": [
     {
       "id": "rutracker-check-settings",
-      "title": "Tracker Check",
+      "title": "panels.rutracker-check-settings.title",
       "placement": "settings"
     }
   ],
   "forms": [
     {
       "id": "rutracker-check-settings",
-      "title": "Tracker check settings",
+      "title": "forms.rutracker-check-settings.title",
       "fields": [
         {
           "name": "enabled",
-          "label": "Auto-check enabled",
+          "label": "forms.rutracker-check-settings.fields.enabled.label",
           "kind": "boolean",
-          "help": "Master switch for this worker."
+          "help": "forms.rutracker-check-settings.fields.enabled.help"
         },
         {
           "name": "autoReplace",
-          "label": "Auto-replace when hash changes",
+          "label": "forms.rutracker-check-settings.fields.autoReplace.label",
           "kind": "boolean"
         },
         {
           "name": "intervalMin",
-          "label": "Interval (minutes, 0 = manual only)",
+          "label": "forms.rutracker-check-settings.fields.intervalMin.label",
           "kind": "number",
           "required": true,
-          "placeholder": "15",
+          "placeholder": "forms.rutracker-check-settings.fields.intervalMin.placeholder",
           "advanced": true
         },
         {
           "name": "trackersText",
-          "label": "Trackers",
+          "label": "forms.rutracker-check-settings.fields.trackersText.label",
           "kind": "textarea",
           "required": true,
-          "help": "Name::announceRE::topicRE::downloadURL with {topic}[::hashAPI with {topic}]",
+          "help": "forms.rutracker-check-settings.fields.trackersText.help",
           "rows": 10
         }
       ],
       "loadMethod": "ext.rutracker_check.getSettings",
       "submitMethod": "ext.rutracker_check.saveSettings",
-      "description": "Adjust Tracker check settings — essentials first, extras under More options."
+      "description": "forms.rutracker-check-settings.description"
     },
     {
       "id": "rutracker-check-run",
-      "title": "Check specific hashes",
+      "title": "forms.rutracker-check-run.title",
       "fields": [
         {
           "name": "hashesText",
-          "label": "Hashes",
+          "label": "forms.rutracker-check-run.fields.hashesText.label",
           "kind": "textarea",
-          "help": "One hash per line; empty = all complete torrents.",
+          "help": "forms.rutracker-check-run.fields.hashesText.help",
           "rows": 8
         },
         {
           "name": "replace",
-          "label": "Replace when updated",
+          "label": "forms.rutracker-check-run.fields.replace.label",
           "kind": "boolean"
         }
       ],
-      "description": "Adjust Check specific hashes — essentials first, extras under More options."
+      "description": "forms.rutracker-check-run.description"
     }
   ]
 }

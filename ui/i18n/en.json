@@ -1,0 +1,20 @@
+{
+  "actions.check-now.label": "Check now",
+  "actions.reset-defaults.label": "Reset default trackers",
+  "forms.rutracker-check-run.description": "Adjust Check specific hashes — essentials first, extras under More options.",
+  "forms.rutracker-check-run.fields.hashesText.help": "One hash per line; empty = all complete torrents.",
+  "forms.rutracker-check-run.fields.hashesText.label": "Hashes",
+  "forms.rutracker-check-run.fields.replace.label": "Replace when updated",
+  "forms.rutracker-check-run.title": "Check specific hashes",
+  "forms.rutracker-check-settings.description": "Adjust Tracker check settings — essentials first, extras under More options.",
+  "forms.rutracker-check-settings.fields.autoReplace.label": "Auto-replace when hash changes",
+  "forms.rutracker-check-settings.fields.enabled.help": "Master switch for this worker.",
+  "forms.rutracker-check-settings.fields.enabled.label": "Auto-check enabled",
+  "forms.rutracker-check-settings.fields.intervalMin.label": "Interval (minutes, 0 = manual only)",
+  "forms.rutracker-check-settings.fields.intervalMin.placeholder": "15",
+  "forms.rutracker-check-settings.fields.trackersText.help": "Name::announceRE::topicRE::downloadURL with {topic}[::hashAPI with {topic}]",
+  "forms.rutracker-check-settings.fields.trackersText.label": "Trackers",
+  "forms.rutracker-check-settings.title": "Tracker check settings",
+  "pages.check.title": "Tracker Check",
+  "panels.rutracker-check-settings.title": "Tracker Check"
+}
